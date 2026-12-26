@@ -1,6 +1,6 @@
 # Ledgerline: should we sell a more accurate model?
 
-> Published copy of a private working repository: Stage 23 only, one commit, no history.
+> Published copy of a private working repository: Stage 23 only. The history of the working repository is not included.
 
 Should a payment-matching product sell a more accurate model at a premium? This repository works out the answer: **not yet, and here is what would change it.**
 
@@ -10,7 +10,8 @@ Meridian Global Group is fictional. Its product, customers, people and results a
 
 **Demo video:** [watch it on the case study page](https://vamsialla.com/projects/reconciliation-product.html#demo) (AI-narrated, 2:44, with captions and a transcript). To click through the same steps yourself, use the [offline walkthrough](docs/stages/23/WALKTHROUGH.md).
 
-**Live app:** the [Results Explorer](explorer/) is a read-only page of the saved results. The case study links to the hosted copy once that is live.
+**Live app:** the [Results Explorer](https://stage23-ledgerline-explorer.streamlit.app/) is a read-only page of the saved results (free hosting: may take
+about 30 seconds to wake). Every headline figure has a Source button. Its code is in [`explorer/`](explorer/).
 The matching app itself is a local demo. Two commands start it, with nothing to install. See [Run locally](#run-locally).
 
 **Case study:** [vamsialla.com/projects/reconciliation-product.html](https://vamsialla.com/projects/reconciliation-product.html)
