@@ -1,0 +1,224 @@
+# Every headline figure in the Results Explorer, with the saved file and field it is read from.
+# `expect` is the published value. The app shows the stored one, and a test fails if they differ.
+# Fictional company, synthetic data. No AI model is called.
+
+[[figure]]
+id = "contribution-today"
+group = "decision"
+label = "Contribution, today's model"
+file = "reports/stage-23/comparison.json"
+fields = ["baseline.contribution_minor"]
+fmt = "usd"
+expect = "$5,250"
+note = "Per 5,000 payments, at the planning rates, before overhead."
+
+[[figure]]
+id = "contribution-new"
+group = "decision"
+label = "Contribution, new model"
+file = "reports/stage-23/comparison.json"
+fields = ["candidate.contribution_minor"]
+fmt = "usd"
+expect = "$5,250"
+result = "HOLD"
+note = "Per 5,000 payments. The extra quality is worth exactly what it costs."
+
+[[figure]]
+id = "rules-decided"
+group = "decision"
+label = "Decided by rules alone"
+file = "reports/stage-23/matching.json"
+fields = ["candidate.decided_by_rules", "candidate.cases"]
+show = "{} of {}"
+expect = "324 of 424"
+note = "Paying for a model on these payments buys nothing."
+
+[[figure]]
+id = "heldout-new"
+group = "decision"
+label = "Unseen lookalikes that fooled v1.1"
+file = "reports/stage-23/lookalikes.json"
+fields = ["holdout.fallen_for.candidate_v1_1", "holdout.cases"]
+show = "{} of {}"
+expect = "84 of 180"
+result = "FAIL"
+note = "Written after v1.1 was frozen. Today's matcher fell for none."
+
+[[figure]]
+id = "success-today"
+group = "models"
+label = "Settled correctly, today's model"
+file = "reports/stage-23/comparison.json"
+fields = ["assumptions.baseline_success_bp"]
+fmt = "bp"
+expect = "85%"
+note = "An assumption from the brief."
+
+[[figure]]
+id = "success-new"
+group = "models"
+label = "Settled correctly, new model"
+file = "reports/stage-23/comparison.json"
+fields = ["assumptions.candidate_success_bp"]
+fmt = "bp"
+expect = "94%"
+note = "An assumption from the brief."
+
+[[figure]]
+id = "cost-per-try"
+group = "models"
+label = "Cost per payment, today's and new"
+file = "reports/stage-23/comparison.json"
+fields = ["assumptions.baseline_cost_per_attempt_minor", "assumptions.candidate_cost_per_attempt_minor"]
+fmt = "cents"
+show = "{} and {}"
+expect = "$0.20 and $0.65"
+note = "The new model's price is an assumption, not a quote."
+
+[[figure]]
+id = "pilot-trigger"
+group = "models"
+label = "Price that would reopen a pilot"
+file = "reports/stage-23/comparison.json"
+fields = ["break_even.pilot_trigger_cost_minor"]
+fmt = "cents"
+show = "{} or less"
+expect = "$0.59 or less"
+note = "And only with no more wrong matches than today's matcher. It fails that now."
+
+[[figure]]
+id = "contribution-cheaper"
+group = "models"
+label = "Contribution if the new model cost $0.20"
+file = "reports/stage-23/comparison_cheaper.json"
+fields = ["candidate.contribution_minor"]
+fmt = "usd"
+expect = "$7,500"
+note = "Same quality at a lower price: a limited pilot, subject to quality checks."
+
+[[figure]]
+id = "settled-today"
+group = "models"
+label = "Test ledger: settled with no person, today's matcher"
+file = "reports/stage-23/matching.json"
+fields = ["baseline.resolved", "baseline.cases"]
+show = "{} of {}"
+expect = "332 of 424"
+note = "With the twin-payee control."
+
+[[figure]]
+id = "settled-new"
+group = "models"
+label = "Test ledger: settled with no person, new matcher v1.1"
+file = "reports/stage-23/matching.json"
+fields = ["candidate.resolved", "candidate.cases"]
+show = "{} of {}"
+expect = "366 of 424"
+note = "With the twin-payee control."
+
+[[figure]]
+id = "planted-v10"
+group = "lookalikes"
+label = "Planted lookalikes that fooled v1.0"
+file = "reports/stage-23/lookalikes.json"
+fields = ["reported_ledger.candidate_v1_0.lookalikes_fallen_for", "reported_ledger.candidate_v1_0.lookalikes"]
+show = "{} of {}"
+expect = "6 of 6"
+result = "FAIL"
+
+[[figure]]
+id = "planted-v11"
+group = "lookalikes"
+label = "Planted lookalikes that fooled v1.1"
+file = "reports/stage-23/lookalikes.json"
+fields = ["reported_ledger.candidate_v1_1.lookalikes_fallen_for", "reported_ledger.candidate_v1_1.lookalikes"]
+show = "{} of {}"
+expect = "2 of 6"
+note = "It stopped 4 of the 6. The 2 differ only by legal ending and fool today's matcher too. v1.1 was designed after seeing these, so this result is not independent."
+
+[[figure]]
+id = "planted-control"
+group = "lookalikes"
+label = "Planted lookalikes that got past v1.1 with the twin-payee control"
+file = "reports/stage-23/lookalikes.json"
+fields = ["reported_ledger.candidate_v1_1_twin_control.lookalikes_fallen_for", "reported_ledger.candidate_v1_1_twin_control.lookalikes"]
+show = "{} of {}"
+expect = "0 of 6"
+result = "PASS"
+
+[[figure]]
+id = "heldout-today"
+group = "lookalikes"
+label = "Unseen lookalikes that fooled today's matcher"
+file = "reports/stage-23/lookalikes.json"
+fields = ["holdout.fallen_for.baseline", "holdout.cases"]
+show = "{} of {}"
+expect = "0 of 180"
+result = "PASS"
+
+[[figure]]
+id = "heldout-control"
+group = "lookalikes"
+label = "Unseen lookalikes that got past v1.1 with the twin-payee control"
+file = "reports/stage-23/lookalikes.json"
+fields = ["holdout.fallen_for.candidate_v1_1_twin_control", "holdout.cases"]
+show = "{} of {}"
+expect = "76 of 180"
+result = "FAIL"
+note = "The control catches only 8 of the 84. This is why the launch is on hold."
+
+[[figure]]
+id = "wrong-per-1000"
+group = "lookalikes"
+label = "Extra wrong matches per 1,000 payments, v1.1 over today's"
+file = "reports/stage-23/lookalikes.json"
+fields = ["business_case_rate.extra_wrong_per_1000"]
+expect = "9.7"
+note = "On ledgers with planted lookalikes, so it is a warning and not a real-world rate."
+
+[[figure]]
+id = "ask"
+group = "business"
+label = "Asked for, to run two tests"
+file = "reports/stage-23/business_case.json"
+fields = ["ask_minor"]
+fmt = "usd"
+expect = "$56,491"
+
+[[figure]]
+id = "today-leftovers"
+group = "business"
+label = "Today's model only where rules fail, a month"
+file = "reports/stage-23/business_case.json"
+fields = ["options.route_today.monthly_total_minor"]
+fmt = "usd"
+expect = "$9,170"
+note = "All cash, but only if the vendor bills per call. Nobody has asked yet."
+
+[[figure]]
+id = "operating-result"
+group = "business"
+label = "Operating result a month"
+file = "reports/stage-23/book.json"
+fields = ["operating_result_minor"]
+fmt = "usd"
+expect = "-$18,920"
+note = "After support and overhead. The product does not make a profit yet."
+
+[[figure]]
+id = "break-even-volume"
+group = "business"
+label = "Payments a month, now and to break even"
+file = "reports/stage-23/book.json"
+fields = ["monthly_cases", "break_even_monthly_cases"]
+show = "{} and {}"
+expect = "60,000 and 84,636"
+
+[[figure]]
+id = "lost-by-week-four"
+group = "business"
+label = "New customers gone by week four"
+file = "reports/stage-23/cohorts.json"
+fields = ["lost_by_week4", "registrations"]
+show = "{} of {}"
+expect = "400 of 607"

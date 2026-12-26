@@ -1,0 +1,8 @@
+# Changelog
+
+## 1.0.0, 2026-12-25
+
+- First public version of Stage 23: the local matching app, its tests, reports, exports and documents, and the Results Explorer.
+- The work was done from 2026-12-20 to 2026-12-25 in a private repository. The main steps, with reasons, are in
+  [the decisions](docs/DECISIONS.md): matcher v1.0 failed the planted lookalikes, v1.1 stopped 4 of the 6, then v1.1 failed the
+  held-out ones, so the launch is on hold.
