@@ -1,6 +1,6 @@
 # Ledgerline: should we sell a more accurate model?
 
-> Published copy of a private working repository: Stage 23 only, one commit, no history.
+> Published copy of a private working repository: Stage 23 only. The history of the working repository is not included.
 
 Should a payment-matching product sell a more accurate model at a premium? This repository works out the answer: **not yet, and here is what would change it.**
 
