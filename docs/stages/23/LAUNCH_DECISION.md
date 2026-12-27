@@ -2,6 +2,8 @@
 
 Ledgerline and Meridian Global Group are fictional. The data is synthetic and every role is simulated. Dates are simulated.
 
+**Later:** real models were asked the same question on 2026-12-27, and that changed or added to the advice: [what they did](REAL_MODEL_RUN.md). This page shows the result from before that run.
+
 **To:** Head of Product, Ledgerline (simulated). **From:** Product analytics lead (simulated). **Record:** DEC-230001, 2027-01-04.
 
 ## Decision requested

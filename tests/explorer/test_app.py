@@ -25,10 +25,11 @@ def text(at) -> str:
 
 def test_it_opens_on_the_decision_and_says_what_it_is(page):
     assert "Hold the upgrade." in page.warning[0].value
-    assert "Fictional company, synthetic data. No AI model is called." in page.info[0].value
+    assert "Fictional company, synthetic data. This page calls no AI model." in page.info[0].value
     assert [m.value.replace("\\", "") for m in page.metric] == ["$5,250", "$5,250", "324 of 424", "84 of 180"]
     assert [t.label for t in page.tabs] == [
         "Decision",
+        "Real model run",
         "Compare models",
         "Lookalike test",
         "Business",
@@ -46,7 +47,14 @@ def test_payments_can_be_filtered_and_opened(page):
 
 def test_the_figures_can_be_searched(page):
     page.text_input(key="search").set_value("84 of 180").run()
-    assert not page.exception and "Showing 1 of 22 figures." in text(page)
+    assert not page.exception and "Showing 1 of 28 figures." in text(page)
+
+
+def test_the_real_run_is_shown_with_its_label_and_status(page):
+    said = text(page).replace("\\", "")
+    assert "Later, with real models" in said
+    assert "measured (real model run on synthetic data), 2026-12-27" in said
+    assert "drafted by an AI assistant and are pending the owner's review" in said
 
 
 def test_dollar_signs_never_turn_into_formulas(page):

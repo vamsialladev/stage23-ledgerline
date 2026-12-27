@@ -1,6 +1,6 @@
 # Every headline figure in the Results Explorer, with the saved file and field it is read from.
 # `expect` is the published value. The app shows the stored one, and a test fails if they differ.
-# Fictional company, synthetic data. No AI model is called.
+# Fictional company, synthetic data. This page calls no AI model.
 
 [[figure]]
 id = "contribution-today"
@@ -222,3 +222,60 @@ file = "reports/stage-23/cohorts.json"
 fields = ["lost_by_week4", "registrations"]
 show = "{} of {}"
 expect = "400 of 607"
+
+[[figure]]
+id = "real-today"
+group = "real"
+label = "Settled by today's matcher"
+file = "reports/real-runs/run-4.json"
+fields = ["baselines.today's matcher.resolved", "baselines.today's matcher.cases"]
+show = "{} of {}"
+expect = "312 of 400"
+
+[[figure]]
+id = "real-haiku"
+group = "real"
+label = "Settled by Claude Haiku 5.5"
+file = "reports/real-runs/run-4.json"
+fields = ["models.claude-haiku-5-5.result.resolved", "models.claude-haiku-5-5.result.cases"]
+show = "{} of {}"
+expect = "336 of 400"
+
+[[figure]]
+id = "real-sonnet"
+group = "real"
+label = "Settled by Claude Sonnet 5.6"
+file = "reports/real-runs/run-4.json"
+fields = ["models.claude-sonnet-5-6.result.resolved", "models.claude-sonnet-5-6.result.cases"]
+show = "{} of {}"
+expect = "354 of 400"
+result = "PASS"
+note = "The simulated new model settles 346 of the same payments."
+
+[[figure]]
+id = "real-wrong-today"
+group = "real"
+label = "Wrong matches, today's matcher"
+file = "reports/real-runs/run-4.json"
+fields = ["baselines.today's matcher.false_match"]
+expect = "2"
+
+[[figure]]
+id = "real-wrong-haiku"
+group = "real"
+label = "Wrong matches, Claude Haiku 5.5"
+file = "reports/real-runs/run-4.json"
+fields = ["models.claude-haiku-5-5.result.false_match"]
+expect = "7"
+result = "FAIL"
+note = "More than today. The launch record forbids that."
+
+[[figure]]
+id = "real-wrong-sonnet"
+group = "real"
+label = "Wrong matches, Claude Sonnet 5.6"
+file = "reports/real-runs/run-4.json"
+fields = ["models.claude-sonnet-5-6.result.false_match"]
+expect = "4"
+result = "FAIL"
+note = "4 against 2 in 400 are too few to say that it is worse than today, but the rule counts them."

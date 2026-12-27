@@ -152,6 +152,18 @@ matches per 1,000 payments than today's matcher, both without the twin control. 
 was designed on it. With the control on both matchers the gap is 8.8; that lower figure is shown but not counted, so the case
 does not flatter the new model. Approved by the owner on 2026-12-22.
 
+## The real model run
+
+On 2026-12-27 two real models were asked the question of this stage ([what they did](stages/23/REAL_MODEL_RUN.md)). An AI coding assistant (Claude Code) drafted the decisions below, and they are **pending the owner's review**. The other stages they name are other projects.
+
+**D-150. Real models are asked beside the apps, never inside them.** *(Drafted by AI, pending Vamsi's review.)* The runner has its own folder, needs a key and has caps. The apps call no model, and their saved results give the same files every time. So the exports stay as they were.
+
+**D-154. Claude Sonnet 5.6 instead of the default where a wrong answer costs money (Stages 22, 23, 24, 27 and 29).** *(Drafted by AI, pending Vamsi's review.)* Claude Haiku 5.5 is the default because it is about 20 times cheaper. It missed both 95% floors in run 3, 121 of 150 critical cases against 150 of 150, and drafted 5 wrong refunds and 8 wrong declines in run 5. On payment tasks in run 1 its interval for critical ones starts under 95%. No model is released by this. Each one still goes through the gate of Stage 22.
+
+**D-156. The upgrade stays on hold for a new reason (Stage 23, DEC-230001).** *(Drafted by AI, pending Vamsi's review.)* The measured price is far under the $0.59 that opens a pilot. But both models made more wrong matches than today, 7 and 4 against 2, and the record asks for no more than today. The unseen test stays the next step.
+
+**What is here.** The cases, every answer and the scoring code. The code that called the models needs a key, and it stayed in the private repository. The app of this repository is unchanged.
+
 ## The Results Explorer and this repository
 
 The owner asked for both on 2026-12-25. Numbers D-32 to D-59 are not used here.

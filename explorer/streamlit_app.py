@@ -1,7 +1,7 @@
 """Ledgerline Results Explorer: the saved results of Stage 23, read-only.
 
-It reads committed files in `reports/stage-23/` and `exports/stage-23/`, the same ones the read-only snapshot is built
-from. It calls no AI model, needs no key, runs no test and saves nothing. Run it:
+It reads committed files in `reports/stage-23/`, `reports/real-runs/` and `exports/stage-23/`. It calls no AI model,
+needs no key, runs no test and saves nothing. Run it:
 
     python -m pip install -r explorer/requirements.txt
     python -m streamlit run explorer/streamlit_app.py
@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
 import streamlit as st  # noqa: E402
 
 from explorer import figures as fx  # noqa: E402
+from explorer.real import pointer, real_tab  # noqa: E402
 
 REPO = "https://github.com/vamsialladev/stage23-ledgerline"
 CASE_STUDY = "https://vamsialla.com/projects/reconciliation-product.html"
@@ -84,6 +85,7 @@ def decision_tab(figures: list[fx.Figure]) -> None:
             "a test on lookalike companies it had never seen."
         )
     )
+    pointer()
     st.markdown(f"**The question:** {d['question']}")
     main = [f for f in figures if f.group == "decision"]
     for column, f in zip(st.columns(len(main)), main, strict=True):
@@ -286,17 +288,22 @@ def main() -> None:
         "Nothing runs here, and every headline figure has a **Source** button."
     )
     st.info(
-        '**Fictional company, synthetic data. No AI model is called.** The "new model" is simulated with ordinary '
-        "code, and its price is an assumption. The Ledgerline app itself runs on one computer and is not hosted."
+        '**Fictional company, synthetic data. This page calls no AI model.** The "new model" is simulated '
+        "with ordinary code, and its price is an assumption. The Ledgerline app itself runs on one computer "
+        "and is not hosted."
     )
     figures = fx.load()
     tabs = st.tabs([*fx.GROUPS.values(), "Payments", "Evidence"])
-    for tab, show in zip(tabs, (decision_tab, models_tab, lookalikes_tab, business_tab), strict=False):
+
+    def real(shown: list[fx.Figure]) -> None:
+        real_tab(shown, rows)
+
+    for tab, show in zip(tabs, (decision_tab, real, models_tab, lookalikes_tab, business_tab), strict=False):
         with tab:
             show(figures)
-    with tabs[4]:
-        cases_tab()
     with tabs[5]:
+        cases_tab()
+    with tabs[6]:
         evidence_tab(figures)
     st.divider()
     st.caption(
