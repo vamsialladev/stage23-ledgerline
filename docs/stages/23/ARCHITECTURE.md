@@ -1,5 +1,7 @@
 # Architecture
 
+**Later, on 2026-12-27, two real models were asked this stage's question:** [what they did, and what changes](REAL_MODEL_RUN.md). The app still calls none.
+
 One Python process, one SQLite file, no external service. The company, its customers and all data are fictional.
 
 ## Context
