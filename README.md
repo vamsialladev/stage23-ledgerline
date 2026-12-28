@@ -158,7 +158,7 @@ The same question went to two real models: 400 sealed cases for each. All of it 
 
 Of 400 payments, today's matcher settles 312, the simulated new model 346, Claude Haiku 5.5 336 and Claude Sonnet 5.6 354. The simulation was close on settled payments, too kind on wrong matches (2, against 7 and 4) and wrong about the price: it assumed $0.65 an attempt, and the real calls cost $0.18 and $3.04 for 1,000. At those prices the contribution of a payment goes from $0.70 to $1.20 and $1.42 (projected, the customer's price and the cost of rework stay made up).
 
-**What changes.** Hold it for another reason. The price is far under the $0.59 that would open a pilot. But the record also asks for no more wrong matches than today, and both models make more. The unseen test stays the next step, now with Claude Sonnet 5.6 and with a person on every similar name. This change was drafted by an AI assistant and is pending the owner's review. The figures above are from before that run.
+**What changes.** Hold it for another reason. The price is far under the $0.59 that would open a pilot. But the record also asks for no more wrong matches than today, and both models make more. The unseen test stays the next step, now with Claude Sonnet 5.6 and with a person on every similar name. This change was drafted by an AI assistant and approved by Vamsi on 2026-12-27. The figures above are from before that run.
 
 **Not measured yet:** real customer challenge rate, time per failure, quality on real payments, and whether customers would pay more.
 

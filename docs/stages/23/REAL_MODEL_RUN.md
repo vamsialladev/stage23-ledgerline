@@ -23,7 +23,7 @@ Of 400 payments, today's matcher settles 312, the simulated new model 346, Claud
 | Before | Hold the upgrade, because the extra quality is worth exactly what it costs. Test it unseen on the cases that rules cannot decide. |
 | Now | Hold it for another reason. The price is far under the $0.59 that would open a pilot. But the record also asks for no more wrong matches than today, and both models make more. The unseen test stays the next step, now with Claude Sonnet 5.6 and with a person on every similar name. |
 
-It concerns DEC-230001. The changed recommendations were drafted by an AI assistant and are pending the owner's review. No independent person has reviewed them.
+It concerns DEC-230001. The changed recommendations were drafted by an AI assistant and approved by Vamsi on 2026-12-27. No independent person has reviewed them.
 
 The app of this stage still calls no model. Its saved figures and decisions are the ones from before the run.
 
